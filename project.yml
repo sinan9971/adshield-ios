@@ -1,0 +1,48 @@
+name: AdShieldiOS
+options:
+  bundleIdPrefix: com.adshield.ios
+  deploymentTarget:
+    iOS: "15.0"
+
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    ENABLE_BITCODE: NO
+
+targets:
+  AdShieldiOS:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: AdShieldApp.swift
+      - path: WebView.swift
+      - path: adblock.js
+        buildPhase: resources
+      - path: Assets.xcassets
+        buildPhase: resources
+      - path: Info.plist
+        buildPhase: none
+    settings:
+      base:
+        PRODUCT_NAME: AdShieldiOS
+        PRODUCT_BUNDLE_IDENTIFIER: com.adshield.ios.mobile
+        INFOPLIST_FILE: Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+
+schemes:
+  AdShieldiOS:
+    build:
+      targets:
+        AdShieldiOS: all
+    run:
+      config: Debug
+    archive:
+      config: Release
